@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Level 5 — Counter</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), #ffffff;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+    .ship-card {
+      background-color: #fff3e0;
+      border: 8px solid #f0ebe5;
+      border-radius: 50px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+      width: 22rem;
+    }
+    .btn-sunny {
+      background-color: #294ce9;
+      color: #fff;
+      border: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card ship-card p-4 text-center">
+    <div class="card-body">
+      <h2 class="card-title fw-bold text-uppercase" style="color:#e7deda;">Level 5 — Coin Counter</h2>
+      <div class="my-4">
+        <div class="h1 mb-2" aria-live="polite" id="coinCount">0</div>
+        <div class="text-muted mb-3">Coins</div>
+        <div class="d-flex justify-content-center gap-2">
+          <button id="decBtn" class="btn btn-outline-dark px-3" aria-label="Decrease coins">-</button>
+          <button id="incBtn" class="btn btn-sunny px-4" aria-label="Increase coins">+</button>
+        </div>
+      </div>
+      <div class="d-flex justify-content-center gap-2">
+        <a href="level4.html" class="btn btn-outline-dark px-3">Back</a>
+        <a href="level6.html" class="btn btn-sunny px-4">Next</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const decBtn = document.getElementById('decBtn');
+      const incBtn = document.getElementById('incBtn');
+      const countEl = document.getElementById('coinCount');
+      let coins = 0;
+      function render() {
+        countEl.textContent = coins;
+        decBtn.disabled = coins === 0;
+        decBtn.classList.toggle('opacity-50', coins === 0);
+      }
+      incBtn.addEventListener('click', () => {
+        coins++;
+        render();
+      });
+      decBtn.addEventListener('click', () => {
+        if (coins > 0) {
+          coins--;
+          render();
+        }
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
